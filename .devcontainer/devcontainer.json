@@ -1,7 +1,28 @@
 {
     "name": "devcontainer-ai-sandbox",
-    // "image": "mcr.microsoft.com/devcontainers/base:3.0.3-ubuntu24.04"
     "build": {
-        "dockerfile": "Dockerfile"
-    }
+        "dockerfile": "./Dockerfile",
+        "context": "."
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": "true",
+            "username": "${localEnv:USER}",
+            "userUid": "1000",
+            "userGid": "1000",
+            "upgradePackages": "true"
+        },
+        "ghcr.io/devcontainers/features/git:1": {
+            "version": "latest",
+            "ppa": "true"
+        },
+        "ghcr.io/devcontainers/features/docker-in-docker:4": {
+            "moby": false
+        },
+        "ghcr.io/devcontainers/features/node:2": {
+            "version": "22"
+        }
+    },
+    "remoteUser": "${localEnv:USER}",
+    "postCreateCommand": "bash .devcontainer/post-create.sh"
 }
