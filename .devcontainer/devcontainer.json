@@ -1,0 +1,4 @@
+{
+    "name": "devcontainer-ai-sandbox",
+    "image": "mcr.microsoft.com/devcontainers/base:3.0.3-ubuntu24.04"
+}
