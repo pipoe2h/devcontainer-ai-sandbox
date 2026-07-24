@@ -1,9 +1,12 @@
 {
     "name": "devcontainer-ai-sandbox",
-    "build": {
-        "dockerfile": "./Dockerfile",
-        "context": "."
-    },
+    // "build": {
+    //     "dockerfile": "./Dockerfile",
+    //     "context": "."
+    // },
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "opencode",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
     "features": {
         "ghcr.io/devcontainers/features/common-utils:2": {
             "installZsh": "true",
@@ -16,13 +19,16 @@
             "version": "latest",
             "ppa": "true"
         },
-        "ghcr.io/devcontainers/features/docker-in-docker:4": {
-            "moby": false
-        },
+        // "ghcr.io/devcontainers/features/docker-in-docker:4": {
+        //     "moby": false
+        // },
         "ghcr.io/devcontainers/features/node:2": {
             "version": "22"
         }
     },
     "remoteUser": "${localEnv:USER}",
-    "postCreateCommand": "bash .devcontainer/post-create.sh"
+    "postCreateCommand": "bash .devcontainer/post-create.sh",
+    "forwardPorts": [
+        "open-webui:8080"
+    ]
 }
